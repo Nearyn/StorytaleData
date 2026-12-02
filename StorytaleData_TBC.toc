@@ -5,6 +5,7 @@
 ## Author: Nearyn
 ## Version: 1.0.0
 ## X-License: GPL (see LICENSE)
+## X-Wago-ID: 96d0lP6O
 
 NPCs.lua
 Readables.lua

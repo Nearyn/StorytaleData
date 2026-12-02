@@ -1,5 +1,5 @@
-# Publie une release quand la version du .toc change sur main : GitHub, puis CurseForge
-# (projet 1846210). Pour sortir une version : changer "## Version: X.Y.Z" dans StorytaleData.toc.
+# Publie une release quand la version du .toc change sur main : GitHub, puis Wago (projet
+# 96d0lP6O) et CurseForge (projet 1846210). Pour sortir une version : changer "## Version: X.Y.Z" dans StorytaleData.toc.
 name: Release
 
 on:
@@ -16,6 +16,8 @@ jobs:
   release:
     runs-on: ubuntu-latest
     env:
+      # Cle Wago (secret du depot) : sans elle, l'envoi sur Wago est saute.
+      WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
       # Cle CurseForge (secret du depot) : sans elle, l'envoi sur CurseForge est saute.
       CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
     steps:
@@ -58,6 +60,22 @@ jobs:
           echo "Storytale Data $V" > notes.md
           gh release create "v$V" build/StorytaleData.zip \
             --title "Storytale Data v$V" --notes-file notes.md --target "$GITHUB_SHA" --latest
+
+      # Meme zip sur Wago Addons (projet 96d0lP6O), pour WoW Forever, comme Storytale.
+      - name: Publier sur Wago
+        if: ${{ !cancelled() && steps.publish.outcome == 'success' && env.WAGO_API_TOKEN != '' }}
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          PATCH=$(curl -s https://addons.wago.io/api/data/game | jq -r '.patches.forever // [] | max // empty')
+          [ -n "$PATCH" ] || PATCH="1.60.1"
+          jq -n --arg l "$V" --arg p "$PATCH" --rawfile c notes.md \
+            '{label: $l, supported_forever_patches: [$p], stability: "stable", changelog: $c}' > wago.json
+          code=$(curl -sS --retry 3 --retry-delay 10 -w "%{http_code}" -o wago_result.json \
+            -H "authorization: Bearer $WAGO_API_TOKEN" -H "accept: application/json" \
+            -F "metadata=<wago.json" -F "file=@build/StorytaleData.zip" \
+            "https://addons.wago.io/api/projects/96d0lP6O/version")
+          echo "Wago : HTTP $code (Forever $PATCH)"
+          if [ "$code" != "200" ] && [ "$code" != "201" ]; then cat wago_result.json; exit 1; fi
 
       # Version de jeu WoW Forever 1.60.1 (id 17053 ; sinon cherchee par son nom), comme Storytale.
       - name: Publier sur CurseForge
