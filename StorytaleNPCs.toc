@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: Storytale NPCs
+## Notes: Where NPCs stand, for Storytale's conversation camera. Data only.
+## Notes-frFR: Position des PNJ pour la caméra de conversation de Storytale. Données seules.
+## Author: Nearyn
+## Version: 1.0.0
+## X-License: GPL-3.0
+
+Data.lua
