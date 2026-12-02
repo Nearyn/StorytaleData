@@ -1,0 +1,82 @@
+# Publie une release quand la version du .toc change sur main : GitHub, puis CurseForge
+# (projet 1846210). Pour sortir une version : changer "## Version: X.Y.Z" dans StorytaleData.toc.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - StorytaleData.toc
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      # Cle CurseForge (secret du depot) : sans elle, l'envoi sur CurseForge est saute.
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lire la version
+        id: v
+        run: |
+          VERSION=$(grep -m1 '^## Version:' StorytaleData.toc | sed 's/^## Version:[[:space:]]*//' | tr -d '\r[:space:]')
+          if [ -z "$VERSION" ]; then echo "Pas de ## Version dans le .toc"; exit 1; fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Deja publiee ?
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v${{ steps.v.outputs.version }}" >/dev/null 2>&1; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Construire le zip
+        if: steps.exists.outputs.skip == 'false'
+        run: |
+          mkdir -p build/StorytaleData
+          rsync -a --exclude '.git*' --exclude '.github' --exclude 'build' --exclude 'tools' --exclude 'README*' \
+            --exclude 'StorytaleData_Vanilla.toc' --exclude 'StorytaleData_TBC.toc' ./ build/StorytaleData/
+          # (versions Classic : pas encore publiees, comme celles de Storytale)
+          cd build && zip -qr StorytaleData.zip StorytaleData
+
+      - name: Publier sur GitHub
+        id: publish
+        if: steps.exists.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          echo "Storytale Data $V" > notes.md
+          gh release create "v$V" build/StorytaleData.zip \
+            --title "Storytale Data v$V" --notes-file notes.md --target "$GITHUB_SHA" --latest
+
+      # Version de jeu WoW Forever 1.60.1 (id 17053 ; sinon cherchee par son nom), comme Storytale.
+      - name: Publier sur CurseForge
+        if: ${{ !cancelled() && steps.publish.outcome == 'success' && env.CF_API_TOKEN != '' }}
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          curl -sS --retry 3 --retry-delay 10 -H "X-Api-Token: $CF_API_TOKEN" \
+            "https://wow.curseforge.com/api/game/versions" > cf_versions.json || true
+          GV=$(jq -r '[.[] | select(.id == 17053)] | first | .id // empty' cf_versions.json 2>/dev/null)
+          [ -n "$GV" ] || GV=$(jq -r '[.[] | select(.name == "1.60.1")] | first | .id // empty' cf_versions.json 2>/dev/null)
+          [ -n "$GV" ] || GV=17053
+          jq -n --arg n "Storytale Data $V" --argjson gv "$GV" --rawfile c notes.md \
+            '{displayName: $n, releaseType: "release", changelog: $c, changelogType: "markdown", gameVersions: [$gv]}' > cf.json
+          cp build/StorytaleData.zip "StorytaleData-$V.zip"
+          # (pas de --retry ici : un envoi repete creerait un doublon)
+          code=$(curl -sS -w "%{http_code}" -o cf_result.json \
+            -H "X-Api-Token: $CF_API_TOKEN" \
+            -F "metadata=<cf.json" -F "file=@StorytaleData-$V.zip" \
+            "https://wow.curseforge.com/api/projects/1846210/upload-file")
+          echo "CurseForge : HTTP $code (version de jeu $GV)"
+          cat cf_result.json; echo
+          if [ "$code" != "200" ] && [ "$code" != "201" ]; then exit 1; fi
