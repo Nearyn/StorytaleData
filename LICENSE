@@ -9,7 +9,7 @@ NPCs.lua
     (https://github.com/cmangos/classic-db). License: GNU GPL v3 (see LICENSE-GPL3).
 
 Readables.lua
-    Books, letters and plaques (English text, page order, materials), derived from the
+    Readables (English text, page order, materials), derived from the
     classic-db world database of the CMaNGOS project. License: GNU GPL v3 (see LICENSE-GPL3).
 
 Readables_deDE.lua, Readables_esES.lua, Readables_esMX.lua, Readables_frFR.lua,
@@ -19,7 +19,7 @@ Readables_koKR.lua, Readables_ruRU.lua, Readables_zhCN.lua, Readables_zhTW.lua
     LICENSE-GPL2), as stated by that project for its database.
 
 Readables_Storytale.lua
-    Books and plaques read in game with Storytale and missing from Readables.lua. Collected
+    Readables read in game with Storytale and missing from Readables.lua. Collected
     by Nearyn for Storytale, not taken from any database. All rights reserved: this file is
     not covered by the GPL licenses above.
 
