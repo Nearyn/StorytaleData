@@ -18,6 +18,11 @@ Readables_koKR.lua, Readables_ruRU.lua, Readables_zhCN.lua, Readables_zhTW.lua
     (https://github.com/azerothcore/azerothcore-wotlk). License: GNU GPL v2 (see
     LICENSE-GPL2), as stated by that project for its database.
 
+Readables_Storytale.lua
+    Books and plaques read in game with Storytale and missing from Readables.lua. Collected
+    by Nearyn for Storytale, not taken from any database. All rights reserved: this file is
+    not covered by the GPL licenses above.
+
 tools/
     Scripts that rebuild these files from the source databases. Same licenses as above.
 

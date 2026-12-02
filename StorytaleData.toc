@@ -8,6 +8,7 @@
 
 NPCs.lua
 Readables.lua
+Readables_Storytale.lua
 Readables_frFR.lua
 Readables_deDE.lua
 Readables_esES.lua

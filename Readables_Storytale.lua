@@ -1,0 +1,13 @@
+-- Storytale Data : ecrits releves en jeu par Storytale, absents de Readables.lua.
+-- Releve propre a Storytale (voir LICENSE). Ajoutes a la main, a la suite de la base.
+local R = StorytaleReadables
+if type(R) ~= "table" or type(R.books) ~= "table" then return end
+R.items = R.items or {}
+R.objects = R.objects or {}
+R.pages[100001] = "<In the following pages you can read Loremaster Dibbs' spidery handwriting, trying to decipher the ancient text.>\n\nA god is waking, and the empire is <Hurting? It roughly translates to something along the lines of anguish. 'A city in anguish'.>\nA... <Another god? Perhaps they mean Loa here> whispered warnings <to stop some kind of practice>.\n\nFor His <this translates to bloodlust but it also seems to imply a literal thirst for blood as well> could not be satisfied,\nHe has come from the darkness.\n\n<A tribe or faction is demanding some kind of payment of a second tribe or faction. I don't get the sense this is a monetary payment. The word used is similar to that of the modern Zandali word for blood.>\nIf they do not submit or yield to the first party, they must <...suffer?>"
+R.pages[100002] = "<Fascinating! This section speaks of a female figure, a leader? It roughly seems to imply she gifted some kind of rock or artifact to the threatened tribe. It is odd, it reads similar to 'her children' but the usage doesn't seem right in this context. It seems to be metaphorical, almost indicating worship?>\n\nThe enslaved creatures of water were greatly angered <by some event?>\n\nThe rock/artifact shattered, and the magic <...died? Again it is unclear, but it seems the magic within this rock or artifact she gifted to her 'children' failed somehow.>\n\nThe <Unfathomable? Colossal?> creature itself remained free from enslavement. <Note: I think this portion is referring to the Krakken from the original tablet? The language is very similar.>\n\nThe people cried in anguish, the city was submerged by waves.\nThey <Struggled? Fought?> to stay alive, but it was not possible.\n\nThe last defiant <Gesture?> did not save the city. <Note: Min'loth?>"
+R.books[10001] = { t = "Translated Tale of I'lalai", p = { 100001, 100002 } }
+R.items[272124] = 10001
+R.pages[100101] = "Archmage Khadgar of the Kirin Tor\n\nFormer apprentice of Medivh. Supreme Commander of the Alliance Expedition that marched into the orc homeworld of Draenor. Presumed deceased. \n\nNever did one so selflessly delve into the dark heart of magic and warfare. We wish you well, bold wanderer. Wherever you are. \n\n- Antonidas - Archmage of Dalaran"
+R.books[10002] = { t = "Archmage Khadgar", p = { 100101 }, m = "Dalaran" }
+R.objects[570207] = 10002
