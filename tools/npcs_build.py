@@ -1,5 +1,5 @@
-# Construit Data.lua a partir du dump SQL de classic-db (CMaNGOS, GPLv3) :
-#   zcat ClassicDB_*.sql.gz > db.sql && python3 tools/build_data.py db.sql
+# Construit NPCs.lua a partir du dump SQL de classic-db (CMaNGOS, GPLv3) :
+#   zcat ClassicDB_*.sql.gz > db.sql && python3 tools/npcs_build.py db.sql
 import re,sys,collections
 def tuples(s):
     # parse "(...),(...)" respecting quotes
