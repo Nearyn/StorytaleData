@@ -1,0 +1,18 @@
+## Interface: 20506
+## Title: Storytale Data
+## Notes: Data for Storytale: NPC positions and the game's books, letters and plaques. Data only.
+## Notes-frFR: Données pour Storytale : position des PNJ et livres, lettres et plaques du jeu. Données seules.
+## Author: Nearyn
+## Version: 1.0.0
+## X-License: GPL (see LICENSE)
+
+NPCs.lua
+Readables.lua
+Readables_frFR.lua
+Readables_deDE.lua
+Readables_esES.lua
+Readables_esMX.lua
+Readables_ruRU.lua
+Readables_zhCN.lua
+Readables_zhTW.lua
+Readables_koKR.lua
