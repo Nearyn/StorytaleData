@@ -4,7 +4,7 @@
 ## Notes: Data for Storytale: NPC positions and the game's readables. Data only.
 ## Notes-frFR: Données pour Storytale : position des PNJ et écrits du jeu. Données seules.
 ## Author: Nearyn
-## Version: 1.0.0
+## Version: 1.0.1
 ## X-License: GPL (see LICENSE)
 ## X-Wago-ID: 96d0lP6O
 
