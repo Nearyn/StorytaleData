@@ -1,5 +1,6 @@
 ## Interface: 20506
-## Title: Storytale Data
+## Title: Storytale: |cffff9a2eData|r
+## IconTexture: Interface\Icons\INV_Misc_Gear_01
 ## Notes: Data for Storytale: NPC positions and the game's readables. Data only.
 ## Notes-frFR: Données pour Storytale : position des PNJ et écrits du jeu. Données seules.
 ## Author: Nearyn
